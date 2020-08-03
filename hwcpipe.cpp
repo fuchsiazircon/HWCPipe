@@ -30,8 +30,12 @@
 #	include "vendor/arm/mali/mali_profiler.h"
 #endif
 
+#ifdef __Fuchsia__
+#	include "vendor/arm/mali/mali_profiler_magma.h"
+#endif
+
 #ifndef HWCPIPE_NO_JSON
-#include <json.hpp>
+#	include <json.hpp>
 using json = nlohmann::json;
 #endif
 
@@ -184,6 +188,15 @@ void HWCPipe::create_profilers(CpuCounterSet enabled_cpu_counters, GpuCounterSet
 	try
 	{
 		gpu_profiler_ = std::unique_ptr<MaliProfiler>(new MaliProfiler(enabled_gpu_counters));
+	}
+	catch (const std::runtime_error &e)
+	{
+		HWCPIPE_LOG("Mali profiler initialization failed: %s", e.what());
+	}
+#elif defined(__Fuchsia__)
+	try
+	{
+		gpu_profiler_ = std::unique_ptr<MaliProfilerMagma>(new MaliProfilerMagma(enabled_gpu_counters));
 	}
 	catch (const std::runtime_error &e)
 	{
