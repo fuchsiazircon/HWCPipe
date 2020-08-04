@@ -187,6 +187,9 @@ class GpuProfiler
 
 	// Stops the active profiling session
 	virtual void stop() = 0;
+
+  // Timestamp of the last dump.
+  virtual uint64_t timestamp() const = 0;
 };
 
 }        // namespace hwcpipe
