@@ -61,6 +61,10 @@ class MaliProfilerMagma : public GpuProfiler
 	virtual void                   run() override;
 	virtual const GpuMeasurements &sample() override;
 	virtual void                   stop() override;
+	virtual uint64_t               timestamp() const override
+	{
+		return timestamp_;
+	}
 
   private:
 	GpuCounterSet enabled_counters_{};
