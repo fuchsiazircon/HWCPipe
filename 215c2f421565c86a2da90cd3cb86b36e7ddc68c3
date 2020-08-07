@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4328c84_b0b57e1f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-08-07T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "883b6197_2ff0bbd3",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fad8b935_9067f92a",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0a581512_93c17351",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-08-07T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad8b935_9067f92a",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c37188c_3c4d9a66",
         "filename": "vendor/arm/mali/mali_profiler_magma.cpp",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89bf9193_3eb34d6c",
+        "filename": "vendor/arm/mali/mali_profiler_magma.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-08-07T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c37188c_3c4d9a66",
+      "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6cc6c196_ccf6d929",
+        "filename": "vendor/arm/mali/mali_profiler_magma.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-08-07T17:47:04Z",
+      "side": 1,
+      "message": "The upstream .clang-format has \"AlignConsecutiveAssignments: true\", so it\u0027s trying to align all the assignments.",
+      "parentUuid": "38c4ffbb_4980df92",
+      "range": {
+        "startLine": 458,
+        "startChar": 8,
+        "endLine": 458,
+        "endChar": 18
+      },
+      "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d437de0_d889b36c",
         "filename": "vendor/arm/mali/mali_profiler_magma.h",
         "patchSetId": 1
@@ -108,6 +198,30 @@
       "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae28ab1c_354d8327",
+        "filename": "vendor/arm/mali/mali_profiler_magma.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-08-07T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d437de0_d889b36c",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "ec0cd1d8_f1cb13e6",
+        "filename": "vendor/arm/mali/mali_profiler_magma.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-08-07T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc0827e_32449f28",
+      "range": {
+        "startLine": 111,
+        "startChar": 27,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbce12d_54233294",
         "filename": "vendor/arm/mali/mali_profiler_magma.h",
         "patchSetId": 1
@@ -154,6 +292,30 @@
       "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfd9b0e_99db79f7",
+        "filename": "vendor/arm/mali/mali_profiler_magma.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-08-07T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbce12d_54233294",
+      "range": {
+        "startLine": 114,
+        "startChar": 27,
+        "endLine": 114,
+        "endChar": 47
+      },
+      "revId": "215c2f421565c86a2da90cd3cb86b36e7ddc68c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
