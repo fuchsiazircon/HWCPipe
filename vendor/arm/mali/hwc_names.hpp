@@ -4416,6 +4416,11 @@ static const CounterMapping products[] =
             PRODUCT_ID_TGOX,
             hardware_counters_mali_tGOx,
         },
+        {
+            PRODUCT_ID_MASK_NEW,
+            PRODUCT_ID_TDVX,
+            hardware_counters_mali_tDVx,
+        },
     };
 
 enum
