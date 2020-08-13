@@ -288,7 +288,7 @@ void MaliProfilerMagma::init()
 	{
 		throw std::runtime_error("Querying memory features failed.");
 	}
-	hw_info.l2_slices = extract_bits(mem_features, 8, 5);
+	hw_info.l2_slices = extract_bits(mem_features, 8, 5) + 1;
 
 	num_cores_     = hw_info.mp_count;
 	num_l2_slices_ = hw_info.l2_slices;
