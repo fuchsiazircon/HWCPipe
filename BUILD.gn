@@ -10,7 +10,6 @@ config("hwcpipe_config") {
 config("hwcpipe_warnings") {
   cflags = [
     "-Wno-conversion",
-    "-Wno-implicit-fallthrough",
   ]
 }
 
