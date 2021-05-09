@@ -16,6 +16,24 @@
       "message": "Can you do this by just adding cflags here?",
       "revId": "aea272f0436634246ad0130ea743981e43622147",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ae0666_ae9679b2",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-05-09T18:35:52Z",
+      "side": 0,
+      "message": "Probably. Is that better? I was trying to keep \"things we want to fix\" separate from \"upstream is sloppy and we don\u0027t care\".",
+      "parentUuid": "19e5059a_afa8fb9f",
+      "revId": "aea272f0436634246ad0130ea743981e43622147",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
