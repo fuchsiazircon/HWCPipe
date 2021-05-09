@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e5059a_afa8fb9f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-05-09T18:24:56Z",
+      "side": 0,
+      "message": "Can you do this by just adding cflags here?",
+      "revId": "aea272f0436634246ad0130ea743981e43622147",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
