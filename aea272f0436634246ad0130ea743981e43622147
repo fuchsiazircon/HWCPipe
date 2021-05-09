@@ -34,6 +34,24 @@
       "parentUuid": "19e5059a_afa8fb9f",
       "revId": "aea272f0436634246ad0130ea743981e43622147",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb34d06d_f7c74a54",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-05-09T18:43:27Z",
+      "side": 0,
+      "message": "LGTM.\nLater this year I\u0027d like to clean up third party code to cleanly separate upstream from local. So we\u0027d have pure mirror code pinned to a remote head that can be automatically rolled, and build files will be in //build/secondary or something.",
+      "parentUuid": "42ae0666_ae9679b2",
+      "revId": "aea272f0436634246ad0130ea743981e43622147",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
