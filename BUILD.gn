@@ -7,6 +7,13 @@ config("hwcpipe_config") {
   defines = [ "HWCPIPE_NO_JSON" ]
 }
 
+config("hwcpipe_warnings") {
+  cflags = [
+    "-Wno-conversion",
+    "-Wno-implicit-fallthrough",
+  ]
+}
+
 source_set("mali_profiler") {
   sources = [
     "cpu_profiler.h",
@@ -19,6 +26,7 @@ source_set("mali_profiler") {
     "vendor/arm/mali/mali_profiler_magma.h",
   ]
   public_configs = [ ":hwcpipe_config" ]
+  configs += [ ":hwcpipe_warnings" ]
   configs -= [ "//build/config:no_exceptions" ]
 
   # Disable ShadowCallStack, since there seem to be some issues with the call stack after exceptions
@@ -31,7 +39,4 @@ source_set("mali_profiler") {
     "//src/graphics/lib/magma/src/libmagma",
     "//zircon/public/lib/zx",
   ]
-
-  # TODO(fxb/58162): delete the below and fix compiler warnings
-  configs += [ "//build/config:Wno-conversion" ]
 }
