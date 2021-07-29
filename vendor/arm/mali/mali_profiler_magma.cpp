@@ -29,6 +29,8 @@
 #include "magma_arm_mali_types.h"
 #include "magma_vendor_queries.h"
 #include <algorithm>
+#include <array>
+#include <sstream>
 #include <stdexcept>
 
 #include <filesystem>
@@ -399,6 +401,22 @@ void MaliProfilerMagma::stop()
 	// We don't need to do anything on stop()
 }
 
+static const char *BlockToString(uint32_t block)
+{
+	switch (block)
+	{
+		case mali_userspace::MALI_NAME_BLOCK_JM:
+			return "JM";
+		case mali_userspace::MALI_NAME_BLOCK_MMU:
+			return "MMU";
+		case mali_userspace::MALI_NAME_BLOCK_SHADER:
+			return "SHADER";
+		case mali_userspace::MALI_NAME_BLOCK_TILER:
+			return "TILER";
+		default:
+			return "Unknown";
+	}
+}
 const GpuMeasurements &MaliProfilerMagma::sample()
 {
 	sample_counters();
@@ -415,7 +433,34 @@ const GpuMeasurements &MaliProfilerMagma::sample()
 		measurements_[mapping->first] = mapping->second();
 	}
 
+	raw_measurements_.clear();
+	std::array<mali_userspace::MaliCounterBlockName, 4> blocks{
+	    mali_userspace::MALI_NAME_BLOCK_JM,
+	    mali_userspace::MALI_NAME_BLOCK_MMU,
+	    mali_userspace::MALI_NAME_BLOCK_SHADER,
+	    mali_userspace::MALI_NAME_BLOCK_TILER};
+	for (mali_userspace::MaliCounterBlockName block : blocks)
+	{
+		const char *const *names = &names_lut_[mali_userspace::MALI_NAME_BLOCK_SIZE * block];
+		for (int i = 0; i < mali_userspace::MALI_NAME_BLOCK_SIZE; ++i)
+		{
+			std::string name = names[i];
+			if (name.empty())
+			{
+				std::ostringstream stream;
+				stream << "Block " << BlockToString(block) << " " << i;
+				name = stream.str();
+			}
+			raw_measurements_.push_back(std::pair(name, get_counter_value_by_id(block, i)));
+		}
+	}
+
 	return measurements_;
+}
+
+const RawGpuMeasurements &MaliProfilerMagma::last_raw_sample() const
+{
+	return raw_measurements_;
 }
 
 void MaliProfilerMagma::sample_counters()
@@ -511,6 +556,34 @@ uint64_t MaliProfilerMagma::get_counter_value(mali_userspace::MaliCounterBlockNa
 		case mali_userspace::MALI_NAME_BLOCK_TILER:
 		default:
 			return static_cast<uint64_t>(get_counters(block)[find_counter_index_by_name(block, name)]);
+	}
+}
+
+uint64_t MaliProfilerMagma::get_counter_value_by_id(mali_userspace::MaliCounterBlockName block, uint32_t id) const
+{
+	uint64_t sum = 0;
+	switch (block)
+	{
+		case mali_userspace::MALI_NAME_BLOCK_MMU:
+			// If an MMU counter is selected, sum the values over MMU slices
+			for (int i = 0; i < num_l2_slices_; i++)
+			{
+				sum += get_counters(block, i)[id];
+			}
+			return sum;
+
+		case mali_userspace::MALI_NAME_BLOCK_SHADER:
+			// If a shader core counter is selected, sum the values over shader cores
+			for (int i = 0; i < num_cores_; i++)
+			{
+				sum += get_counters(block, i)[id];
+			}
+			return sum;
+
+		case mali_userspace::MALI_NAME_BLOCK_JM:
+		case mali_userspace::MALI_NAME_BLOCK_TILER:
+		default:
+			return static_cast<uint64_t>(get_counters(block)[id]);
 	}
 }
 

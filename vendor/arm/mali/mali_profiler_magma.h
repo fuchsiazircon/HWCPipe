@@ -60,6 +60,7 @@ class MaliProfilerMagma : public GpuProfiler
 
 	virtual void                   run() override;
 	virtual const GpuMeasurements &sample() override;
+	virtual const RawGpuMeasurements &last_raw_sample() const override;
 	virtual void                   stop() override;
 	virtual uint64_t               timestamp() const override
 	{
@@ -118,12 +119,14 @@ class MaliProfilerMagma : public GpuProfiler
 	magma_handle_t            notification_handle_ = 0;
 
 	GpuMeasurements measurements_{};
+	RawGpuMeasurements raw_measurements_{};
 
 	void            init();
 	void            sample_counters();
 	void            wait_next_event();
 	const uint32_t *get_counters(mali_userspace::MaliCounterBlockName block, int index = 0) const;
 	uint64_t        get_counter_value(mali_userspace::MaliCounterBlockName block, const char *name) const;
+	uint64_t        get_counter_value_by_id(mali_userspace::MaliCounterBlockName block, uint32_t id) const;
 	int             find_counter_index_by_name(mali_userspace::MaliCounterBlockName block, const char *name) const;
 };
 
