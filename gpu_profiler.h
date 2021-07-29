@@ -161,6 +161,7 @@ const std::unordered_map<GpuCounter, GpuCounterInfo, GpuCounterHash> gpu_counter
 
 typedef std::unordered_set<GpuCounter, GpuCounterHash>        GpuCounterSet;
 typedef std::unordered_map<GpuCounter, Value, GpuCounterHash> GpuMeasurements;
+typedef std::vector<std::pair<std::string, uint64_t>>         RawGpuMeasurements;
 
 /** An interface for classes that collect GPU performance data. */
 class GpuProfiler
@@ -184,6 +185,8 @@ class GpuProfiler
 	// that are both available and enabled.
 	// A profiling session must be running when sampling the counters.
 	virtual const GpuMeasurements &sample() = 0;
+
+	virtual const RawGpuMeasurements &last_raw_sample() const = 0;
 
 	// Stops the active profiling session
 	virtual void stop() = 0;
