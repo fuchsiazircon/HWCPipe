@@ -498,7 +498,7 @@ void MaliProfilerMagma::wait_next_event()
 	void* data {};
 	{
 		magma_handle_t handle;
-		magma_status_t status = magma_get_buffer_handle(connection_, buffer_, &handle);
+		magma_status_t status = magma_get_buffer_handle2(buffer_, &handle);
 		if (status != MAGMA_STATUS_OK)
 			throw std::runtime_error("Failed to get buffer handle");
 
