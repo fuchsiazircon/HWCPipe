@@ -28,10 +28,6 @@ source_set("mali_profiler") {
   configs += [ ":hwcpipe_warnings" ]
   configs -= [ "//build/config:no_exceptions" ]
 
-  # Disable ShadowCallStack, since there seem to be some issues with the call stack after exceptions
-  # are caught.
-  # TODO(fxb/41627): Re-enable.
-  cflags = [ "-fno-sanitize=shadow-call-stack" ]
   deps = [
     "//sdk/lib/fdio",
     "//src/graphics/drivers/msd-arm-mali/include",
