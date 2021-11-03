@@ -9,6 +9,7 @@ config("hwcpipe_config") {
 
 config("hwcpipe_warnings") {
   cflags = [
+    "-Wno-extra-semi",
     "-Wno-conversion",
   ]
 }
