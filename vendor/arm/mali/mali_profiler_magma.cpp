@@ -317,7 +317,7 @@ void MaliProfilerMagma::init()
 			throw std::runtime_error("Failed to connect to GPU perf count access service\n");
 		}
 		magma_status_t status =
-		    magma_connection_access_performance_counters(connection_, client_end.release());
+		    magma_connection_enable_performance_counter_access(connection_, client_end.release());
 		if (status == MAGMA_STATUS_OK)
 		{
 			success = true;
