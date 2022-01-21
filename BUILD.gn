@@ -11,6 +11,7 @@ config("hwcpipe_warnings") {
   cflags = [
     "-Wno-extra-semi",
     "-Wno-conversion",
+    "-Wno-deprecated-anon-enum-enum-conversion",
   ]
 }
 
