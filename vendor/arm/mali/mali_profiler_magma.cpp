@@ -250,7 +250,7 @@ void MaliProfilerMagma::init()
 			throw std::runtime_error("Failed to find magma device.");
 		}
 		uint64_t vendor_id = 0;
-		status             = magma_query2(device, MAGMA_QUERY_VENDOR_ID, &vendor_id);
+		status             = magma_query(device, MAGMA_QUERY_VENDOR_ID, nullptr, &vendor_id);
 		if (status != MAGMA_STATUS_OK)
 		{
 			throw std::runtime_error("Failed to query vendor id");
@@ -271,7 +271,7 @@ void MaliProfilerMagma::init()
 
 	memset(&hw_info, 0, sizeof(hw_info));
 	uint64_t       device_id = 0;
-	magma_status_t status    = magma_query2(device_, MAGMA_QUERY_DEVICE_ID, &device_id);
+	magma_status_t status    = magma_query(device_, MAGMA_QUERY_DEVICE_ID, nullptr, &device_id);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Querying device ID failed.");
@@ -280,7 +280,7 @@ void MaliProfilerMagma::init()
 	hw_info.r_value = extract_bits(device_id, 12, 4);
 	hw_info.p_value = extract_bits(device_id, 4, 8);
 	uint64_t shader_mask;
-	status = magma_query2(device_, kMsdArmVendorQueryShaderPresent, &shader_mask);
+	status = magma_query(device_, kMsdArmVendorQueryShaderPresent, nullptr, &shader_mask);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Querying shader present failed.");
@@ -288,7 +288,7 @@ void MaliProfilerMagma::init()
 	hw_info.core_mask = shader_mask;
 	hw_info.mp_count  = __builtin_popcountll(hw_info.core_mask);
 	uint64_t mem_features;
-	status = magma_query2(device_, kMsdArmVendorQueryMemoryFeatures, &mem_features);
+	status = magma_query(device_, kMsdArmVendorQueryMemoryFeatures, nullptr, &mem_features);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Querying memory features failed.");
