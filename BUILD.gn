@@ -34,6 +34,6 @@ source_set("mali_profiler") {
     "//sdk/lib/fdio",
     "//src/graphics/drivers/msd-arm-mali/include",
     "//src/graphics/lib/magma/src/libmagma",
-    "//zircon/public/lib/zx",
+    "//zircon/system/ulib/zx",
   ]
 }
