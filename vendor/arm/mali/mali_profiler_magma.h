@@ -32,7 +32,7 @@
 #include <functional>
 #include <vector>
 
-#include "magma.h"
+#include "magma/magma.h"
 
 namespace hwcpipe
 {
