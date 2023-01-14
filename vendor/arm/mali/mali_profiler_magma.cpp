@@ -217,11 +217,11 @@ MaliProfilerMagma::MaliProfilerMagma(const GpuCounterSet &enabled_counters) :
 MaliProfilerMagma::~MaliProfilerMagma()
 {
 	if (buffer_)
-		magma_release_buffer(connection_, buffer_);
+		magma_connection_release_buffer(connection_, buffer_);
 	if (pool_)
 		magma_connection_release_performance_counter_buffer_pool(connection_, pool_);
 	if (connection_)
-		magma_release_connection(connection_);
+		magma_connection_release(connection_);
 	if (device_)
 		magma_device_release(device_);
 }
@@ -250,7 +250,7 @@ void MaliProfilerMagma::init()
 			throw std::runtime_error("Failed to find magma device.");
 		}
 		uint64_t vendor_id = 0;
-		status             = magma_query(device, MAGMA_QUERY_VENDOR_ID, nullptr, &vendor_id);
+		status             = magma_device_query(device, MAGMA_QUERY_VENDOR_ID, nullptr, &vendor_id);
 		if (status != MAGMA_STATUS_OK)
 		{
 			throw std::runtime_error("Failed to query vendor id");
@@ -271,7 +271,7 @@ void MaliProfilerMagma::init()
 
 	memset(&hw_info, 0, sizeof(hw_info));
 	uint64_t       device_id = 0;
-	magma_status_t status    = magma_query(device_, MAGMA_QUERY_DEVICE_ID, nullptr, &device_id);
+	magma_status_t status    = magma_device_query(device_, MAGMA_QUERY_DEVICE_ID, nullptr, &device_id);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Querying device ID failed.");
@@ -280,7 +280,7 @@ void MaliProfilerMagma::init()
 	hw_info.r_value = extract_bits(device_id, 12, 4);
 	hw_info.p_value = extract_bits(device_id, 4, 8);
 	uint64_t shader_mask;
-	status = magma_query(device_, kMsdArmVendorQueryShaderPresent, nullptr, &shader_mask);
+	status = magma_device_query(device_, kMsdArmVendorQueryShaderPresent, nullptr, &shader_mask);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Querying shader present failed.");
@@ -288,7 +288,7 @@ void MaliProfilerMagma::init()
 	hw_info.core_mask = shader_mask;
 	hw_info.mp_count  = __builtin_popcountll(hw_info.core_mask);
 	uint64_t mem_features;
-	status = magma_query(device_, kMsdArmVendorQueryMemoryFeatures, nullptr, &mem_features);
+	status = magma_device_query(device_, kMsdArmVendorQueryMemoryFeatures, nullptr, &mem_features);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Querying memory features failed.");
@@ -299,7 +299,7 @@ void MaliProfilerMagma::init()
 	num_l2_slices_ = hw_info.l2_slices;
 	gpu_id_        = hw_info.gpu_id;
 
-	status = magma_create_connection2(device_, &connection_);
+	status = magma_device_create_connection(device_, &connection_);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Creatng magma connection failed.");
@@ -332,7 +332,7 @@ void MaliProfilerMagma::init()
 
 	// At the moment we only ever should have 1 read outstanding, so only create one buffer.
 	constexpr uint32_t kBufferSize = 4096;
-	status                         = magma_create_buffer(connection_, kBufferSize, &buffer_size, &buffer_);
+	status                         = magma_connection_create_buffer(connection_, kBufferSize, &buffer_size, &buffer_);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Create buffer failed.");
@@ -345,7 +345,7 @@ void MaliProfilerMagma::init()
 		throw std::runtime_error("Create performance counter buffer pool failed.");
 	}
 	magma_buffer_offset offset;
-	offset.buffer_id = magma_get_buffer_id(buffer_);
+	offset.buffer_id = magma_buffer_get_id(buffer_);
 	offset.offset    = 0;
 	offset.length    = 4096;
 	status           = magma_connection_add_performance_counter_buffer_offsets_to_pool(connection_, pool_, &offset, 1);
@@ -498,7 +498,7 @@ void MaliProfilerMagma::wait_next_event()
 	void* data {};
 	{
 		magma_handle_t handle;
-		magma_status_t status = magma_get_buffer_handle2(buffer_, &handle);
+		magma_status_t status = magma_buffer_get_handle(buffer_, &handle);
 		if (status != MAGMA_STATUS_OK)
 			throw std::runtime_error("Failed to get buffer handle");
 
@@ -521,7 +521,7 @@ void MaliProfilerMagma::wait_next_event()
 
 	timestamp_ = time;
 	magma_buffer_offset offset;
-	offset.buffer_id = magma_get_buffer_id(buffer_);
+	offset.buffer_id = magma_buffer_get_id(buffer_);
 	offset.offset    = 0;
 	offset.length    = 4096;
 	status           = magma_connection_add_performance_counter_buffer_offsets_to_pool(connection_, pool_, &offset, 1);
