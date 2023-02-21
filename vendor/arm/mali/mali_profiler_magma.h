@@ -108,6 +108,7 @@ class MaliProfilerMagma : public GpuProfiler
 	int                gpu_id_{0};
 	size_t             buffer_size_{0};
 	magma_buffer_t     buffer_ = 0;
+	magma_buffer_id_t  buffer_id_ = 0;
 	uint64_t           timestamp_{0};
 	const char *const *names_lut_{
 	    nullptr};

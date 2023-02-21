@@ -332,7 +332,7 @@ void MaliProfilerMagma::init()
 
 	// At the moment we only ever should have 1 read outstanding, so only create one buffer.
 	constexpr uint32_t kBufferSize = 4096;
-	status                         = magma_connection_create_buffer(connection_, kBufferSize, &buffer_size, &buffer_);
+	status                         = magma_connection_create_buffer2(connection_, kBufferSize, &buffer_size, &buffer_, &buffer_id_);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Create buffer failed.");
@@ -345,7 +345,7 @@ void MaliProfilerMagma::init()
 		throw std::runtime_error("Create performance counter buffer pool failed.");
 	}
 	magma_buffer_offset offset;
-	offset.buffer_id = magma_buffer_get_id(buffer_);
+	offset.buffer_id = buffer_id_;
 	offset.offset    = 0;
 	offset.length    = 4096;
 	status           = magma_connection_add_performance_counter_buffer_offsets_to_pool(connection_, pool_, &offset, 1);
@@ -521,7 +521,7 @@ void MaliProfilerMagma::wait_next_event()
 
 	timestamp_ = time;
 	magma_buffer_offset offset;
-	offset.buffer_id = magma_buffer_get_id(buffer_);
+	offset.buffer_id = buffer_id_;
 	offset.offset    = 0;
 	offset.length    = 4096;
 	status           = magma_connection_add_performance_counter_buffer_offsets_to_pool(connection_, pool_, &offset, 1);
