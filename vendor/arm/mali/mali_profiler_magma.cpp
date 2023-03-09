@@ -332,7 +332,7 @@ void MaliProfilerMagma::init()
 
 	// At the moment we only ever should have 1 read outstanding, so only create one buffer.
 	constexpr uint32_t kBufferSize = 4096;
-	status                         = magma_connection_create_buffer2(connection_, kBufferSize, &buffer_size, &buffer_, &buffer_id_);
+	status                         = magma_connection_create_buffer(connection_, kBufferSize, &buffer_size, &buffer_, &buffer_id_);
 	if (status != MAGMA_STATUS_OK)
 	{
 		throw std::runtime_error("Create buffer failed.");
