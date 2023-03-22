@@ -25,7 +25,7 @@
 
 #include "hwcpipe_log.h"
 
-#include "magma/magma.h"
+#include <lib/magma/magma.h>
 #include "magma_arm_mali_types.h"
 #include "magma_vendor_queries.h"
 #include <algorithm>
