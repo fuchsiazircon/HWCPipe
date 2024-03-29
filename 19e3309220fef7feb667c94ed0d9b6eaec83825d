@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed42be27_6519842c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2024-03-29T21:54:20Z",
+      "side": 1,
+      "message": "PTAL. Upcoming changes to libc++ will make this header no longer compile, since the definition of vector will be missing.",
+      "revId": "19e3309220fef7feb667c94ed0d9b6eaec83825d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
