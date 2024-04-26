@@ -34,3 +34,7 @@
 # Ctags
 .tags
 .tags1
+
+# Bazel modules files
+MODULE.bazel
+MODULE.bazel.lock
