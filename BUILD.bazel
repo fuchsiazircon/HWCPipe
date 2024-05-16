@@ -25,7 +25,7 @@ cc_library(
     defines = ["HWCPIPE_NO_JSON"],
     visibility = ["//visibility:public"],
     deps = [
-        "@@//drivers/msd-arm-mali:msd-arm-include",
+        "@gpu//drivers/msd-arm-mali:msd-arm-include",
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/magma_client",
         "@fuchsia_sdk//pkg/zx",
